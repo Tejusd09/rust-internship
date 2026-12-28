@@ -1,0 +1,545 @@
+[package]
+name = "rust_internship_practice"
+version = "0.1.0"
+edition = "2024"
+default-run = "hello_world"
+
+[dependencies]
+axum = "0.8"
+dotenvy = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+
+[[bin]]
+name = "hello_world"
+path = "src/01_basics/hello_world.rs"
+
+[[bin]]
+name = "variables"
+path = "src/01_basics/variables.rs"
+
+[[bin]]
+name = "mutability"
+path = "src/01_basics/mutability.rs"
+
+[[bin]]
+name = "shadowing"
+path = "src/01_basics/shadowing.rs"
+
+[[bin]]
+name = "constants"
+path = "src/01_basics/constants.rs"
+
+[[bin]]
+name = "data_types"
+path = "src/01_basics/data_types.rs"
+
+[[bin]]
+name = "type_casting"
+path = "src/01_basics/type_casting.rs"
+
+[[bin]]
+name = "user_input"
+path = "src/01_basics/user_input.rs"
+
+[[bin]]
+name = "formatting"
+path = "src/01_basics/formatting.rs"
+
+[[bin]]
+name = "addition"
+path = "src/01_basics/addition.rs"
+
+[[bin]]
+name = "student_details"
+path = "src/01_basics/student_details.rs"
+
+[[bin]]
+name = "employee_details"
+path = "src/01_basics/employee_details.rs"
+
+[[bin]]
+name = "temperature_conversion"
+path = "src/01_basics/temperature_conversion.rs"
+
+[[bin]]
+name = "rectangle_area"
+path = "src/01_basics/rectangle_area.rs"
+
+[[bin]]
+name = "simple_interest"
+path = "src/01_basics/simple_interest.rs"
+
+[[bin]]
+name = "salary_calculation"
+path = "src/01_basics/salary_calculation.rs"
+
+[[bin]]
+name = "currency_conversion"
+path = "src/01_basics/currency_conversion.rs"
+
+[[bin]]
+name = "arithmetic"
+path = "src/01_basics/arithmetic.rs"
+
+[[bin]]
+name = "assignment"
+path = "src/01_basics/assignment.rs"
+
+[[bin]]
+name = "comparison"
+path = "src/01_basics/comparison.rs"
+
+[[bin]]
+name = "logical"
+path = "src/01_basics/logical.rs"
+
+[[bin]]
+name = "bitwise"
+path = "src/01_basics/bitwise.rs"
+
+[[bin]]
+name = "operator_precedence"
+path = "src/01_basics/operator_precedence.rs"
+
+[[bin]]
+name = "if_else"
+path = "src/02_control_flow/if_else.rs"
+
+[[bin]]
+name = "nested_conditions"
+path = "src/02_control_flow/nested_conditions.rs"
+
+[[bin]]
+name = "match_statement"
+path = "src/02_control_flow/match_statement.rs"
+
+[[bin]]
+name = "for_loop"
+path = "src/02_control_flow/for_loop.rs"
+
+[[bin]]
+name = "while_loop"
+path = "src/02_control_flow/while_loop.rs"
+
+[[bin]]
+name = "loop_statement"
+path = "src/02_control_flow/loop_statement.rs"
+
+[[bin]]
+name = "break_continue"
+path = "src/02_control_flow/break_continue.rs"
+
+[[bin]]
+name = "even_or_odd"
+path = "src/02_control_flow/even_or_odd.rs"
+
+[[bin]]
+name = "positive_negative_zero"
+path = "src/02_control_flow/positive_negative_zero.rs"
+
+[[bin]]
+name = "largest_of_three"
+path = "src/02_control_flow/largest_of_three.rs"
+
+[[bin]]
+name = "grade_calculator"
+path = "src/02_control_flow/grade_calculator.rs"
+
+[[bin]]
+name = "leap_year_checker"
+path = "src/02_control_flow/leap_year_checker.rs"
+
+[[bin]]
+name = "multiplication_table"
+path = "src/02_control_flow/multiplication_table.rs"
+
+[[bin]]
+name = "factorial"
+path = "src/02_control_flow/factorial.rs"
+
+[[bin]]
+name = "fibonacci"
+path = "src/02_control_flow/fibonacci.rs"
+
+[[bin]]
+name = "prime_checker"
+path = "src/02_control_flow/prime_checker.rs"
+
+[[bin]]
+name = "reverse_number"
+path = "src/02_control_flow/reverse_number.rs"
+
+[[bin]]
+name = "sum_of_digits"
+path = "src/02_control_flow/sum_of_digits.rs"
+
+[[bin]]
+name = "palindrome_checker"
+path = "src/02_control_flow/palindrome_checker.rs"
+
+[[bin]]
+name = "functions"
+path = "src/03_functions/basic_functions.rs"
+
+[[bin]]
+name = "parameters"
+path = "src/03_functions/parameters.rs"
+
+[[bin]]
+name = "return_values"
+path = "src/03_functions/return_values.rs"
+
+[[bin]]
+name = "expressions"
+path = "src/03_functions/expressions.rs"
+
+[[bin]]
+name = "closures"
+path = "src/03_functions/closures.rs"
+
+[[bin]]
+name = "higher_order"
+path = "src/03_functions/higher_order.rs"
+
+[[bin]]
+name = "function_calculator"
+path = "src/03_functions/function_calculator.rs"
+
+[[bin]]
+name = "percentage_calculator"
+path = "src/03_functions/percentage_calculator.rs"
+
+[[bin]]
+name = "maximum_finder"
+path = "src/03_functions/maximum_finder.rs"
+
+[[bin]]
+name = "salary_calculator"
+path = "src/03_functions/salary_calculator.rs"
+
+[[bin]]
+name = "discount_calculator"
+path = "src/03_functions/discount_calculator.rs"
+
+[[bin]]
+name = "ownership_basics"
+path = "src/04_ownership/ownership_basics.rs"
+
+[[bin]]
+name = "move_semantics"
+path = "src/04_ownership/move_semantics.rs"
+
+[[bin]]
+name = "clone_copy"
+path = "src/04_ownership/clone_copy.rs"
+
+[[bin]]
+name = "borrowing"
+path = "src/04_ownership/borrowing.rs"
+
+[[bin]]
+name = "mutable_borrowing"
+path = "src/04_ownership/mutable_borrowing.rs"
+
+[[bin]]
+name = "slices"
+path = "src/04_ownership/slices.rs"
+
+[[bin]]
+name = "lifetimes"
+path = "src/04_ownership/lifetimes.rs"
+
+[[bin]]
+name = "arrays"
+path = "src/05_collections/arrays.rs"
+
+[[bin]]
+name = "tuples"
+path = "src/05_collections/tuples.rs"
+
+[[bin]]
+name = "vectors"
+path = "src/05_collections/vectors.rs"
+
+[[bin]]
+name = "strings"
+path = "src/05_collections/strings.rs"
+
+[[bin]]
+name = "hashmaps"
+path = "src/05_collections/hashmaps.rs"
+
+[[bin]]
+name = "iterators"
+path = "src/05_collections/iterators.rs"
+
+[[bin]]
+name = "student_marks"
+path = "src/05_collections/student_marks.rs"
+
+[[bin]]
+name = "employee_list"
+path = "src/05_collections/employee_list.rs"
+
+[[bin]]
+name = "product_inventory"
+path = "src/05_collections/product_inventory.rs"
+
+[[bin]]
+name = "word_frequency"
+path = "src/05_collections/word_frequency.rs"
+
+[[bin]]
+name = "duplicate_removal"
+path = "src/05_collections/duplicate_removal.rs"
+
+[[bin]]
+name = "number_filtering"
+path = "src/05_collections/number_filtering.rs"
+
+[[bin]]
+name = "average_marks"
+path = "src/05_collections/average_marks.rs"
+
+[[bin]]
+name = "structs"
+path = "src/06_types/structs.rs"
+
+[[bin]]
+name = "tuple_structs"
+path = "src/06_types/tuple_structs.rs"
+
+[[bin]]
+name = "enums"
+path = "src/06_types/enums.rs"
+
+[[bin]]
+name = "pattern_matching"
+path = "src/06_types/pattern_matching.rs"
+
+[[bin]]
+name = "methods"
+path = "src/06_types/methods.rs"
+
+[[bin]]
+name = "traits"
+path = "src/06_types/traits.rs"
+
+[[bin]]
+name = "generics"
+path = "src/06_types/generics.rs"
+
+[[bin]]
+name = "product_catalog"
+path = "src/06_types/product_catalog.rs"
+
+[[bin]]
+name = "option_type"
+path = "src/07_errors/option_type.rs"
+
+[[bin]]
+name = "result_type"
+path = "src/07_errors/result_type.rs"
+
+[[bin]]
+name = "custom_errors"
+path = "src/07_errors/custom_errors.rs"
+
+[[bin]]
+name = "error_propagation"
+path = "src/07_errors/error_propagation.rs"
+
+[[bin]]
+name = "input_validation"
+path = "src/07_errors/input_validation.rs"
+
+[[bin]]
+name = "create_file"
+path = "src/08_files/create_file.rs"
+
+[[bin]]
+name = "read_file"
+path = "src/08_files/read_file.rs"
+
+[[bin]]
+name = "write_file"
+path = "src/08_files/write_file.rs"
+
+[[bin]]
+name = "append_file"
+path = "src/08_files/append_file.rs"
+
+[[bin]]
+name = "threads"
+path = "src/09_concurrency/threads.rs"
+
+[[bin]]
+name = "channels"
+path = "src/09_concurrency/channels.rs"
+
+[[bin]]
+name = "mutex"
+path = "src/09_concurrency/mutex.rs"
+
+[[bin]]
+name = "async_basics"
+path = "src/09_concurrency/async_basics.rs"
+
+[[bin]]
+name = "tokio_tasks"
+path = "src/09_concurrency/tokio_tasks.rs"
+
+[[bin]]
+name = "json_basics"
+path = "src/10_json/json_basics.rs"
+
+[[bin]]
+name = "serialize"
+path = "src/10_json/serialize.rs"
+
+[[bin]]
+name = "deserialize"
+path = "src/10_json/deserialize.rs"
+
+[[bin]]
+name = "http_basics"
+path = "src/11_api/http_basics.rs"
+
+[[bin]]
+name = "basic_server"
+path = "src/11_api/basic_server.rs"
+
+[[bin]]
+name = "hello_api"
+path = "src/11_api/hello_api.rs"
+
+[[bin]]
+name = "get_request"
+path = "src/11_api/get_request.rs"
+
+[[bin]]
+name = "post_request"
+path = "src/11_api/post_request.rs"
+
+[[bin]]
+name = "put_request"
+path = "src/11_api/put_request.rs"
+
+[[bin]]
+name = "patch_request"
+path = "src/11_api/patch_request.rs"
+
+[[bin]]
+name = "delete_request"
+path = "src/11_api/delete_request.rs"
+
+[[bin]]
+name = "multiple_routes"
+path = "src/11_api/multiple_routes.rs"
+
+[[bin]]
+name = "path_parameters"
+path = "src/11_api/path_parameters.rs"
+
+[[bin]]
+name = "query_parameters"
+path = "src/11_api/query_parameters.rs"
+
+[[bin]]
+name = "request_headers"
+path = "src/11_api/request_headers.rs"
+
+[[bin]]
+name = "json_request"
+path = "src/11_api/json_request.rs"
+
+[[bin]]
+name = "json_response"
+path = "src/11_api/json_response.rs"
+
+[[bin]]
+name = "status_codes"
+path = "src/11_api/status_codes.rs"
+
+[[bin]]
+name = "request_validation"
+path = "src/11_api/request_validation.rs"
+
+[[bin]]
+name = "shared_state"
+path = "src/11_api/shared_state.rs"
+
+[[bin]]
+name = "async_handlers"
+path = "src/11_api/async_handlers.rs"
+
+[[bin]]
+name = "middleware"
+path = "src/11_api/middleware.rs"
+
+[[bin]]
+name = "cors"
+path = "src/11_api/cors.rs"
+
+[[bin]]
+name = "router_nesting"
+path = "src/11_api/router_nesting.rs"
+
+[[bin]]
+name = "response_models"
+path = "src/11_api/response_models.rs"
+
+[[bin]]
+name = "pagination"
+path = "src/11_api/pagination.rs"
+
+[[bin]]
+name = "search_filter"
+path = "src/11_api/search_filter.rs"
+
+[[bin]]
+name = "health_check"
+path = "src/11_api/health_check.rs"
+
+[[bin]]
+name = "employee_api"
+path = "src/11_api/employee_api.rs"
+
+[[bin]]
+name = "task_api"
+path = "src/11_api/task_api.rs"
+
+[[bin]]
+name = "calculator"
+path = "src/13_projects/calculator.rs"
+
+[[bin]]
+name = "student_management"
+path = "src/13_projects/student_management.rs"
+
+[[bin]]
+name = "bank_account"
+path = "src/13_projects/bank_account.rs"
+
+[[bin]]
+name = "employee_management"
+path = "src/13_projects/employee_management.rs"
+
+[[bin]]
+name = "task_management_api"
+path = "src/13_projects/task_api/main.rs"
+
+[[bin]]
+name = "database_connection"
+path = "src/12_database/connection.rs"
+
+[[bin]]
+name = "crud_operations"
+path = "src/12_database/crud_operations.rs"

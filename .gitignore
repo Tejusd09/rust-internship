@@ -1,0 +1,4 @@
+/target
+.env
+/sample_files
+.DS_Store

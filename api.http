@@ -1,0 +1,460 @@
+# Start each example with: cargo run --bin <example>
+
+### basic_server: welcome
+GET http://127.0.0.1:3010/
+
+### basic_server: health
+GET http://127.0.0.1:3010/health
+
+### path_parameters: one path value
+GET http://127.0.0.1:3012/users/1
+
+### path_parameters: two path values
+GET http://127.0.0.1:3012/departments/electronics/laptops
+
+### query_parameters: filter products
+GET http://127.0.0.1:3013/products?category=electronics&max_price=1000
+
+### json_request: create an employee
+POST http://127.0.0.1:3014/employees
+Content-Type: application/json
+
+{
+  "name": "Asha Rao",
+  "email": "asha@example.com",
+  "department": "Engineering"
+}
+
+### json_request: invalid email
+POST http://127.0.0.1:3014/employees
+Content-Type: application/json
+
+{
+  "name": "Asha Rao",
+  "email": "asha"
+}
+
+### status_codes: success
+GET http://127.0.0.1:3015/ok
+
+### status_codes: created
+POST http://127.0.0.1:3015/items
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "quantity": 3
+}
+
+### status_codes: not found
+GET http://127.0.0.1:3015/items/50
+
+### status_codes: conflict
+POST http://127.0.0.1:3015/items
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "quantity": 1
+}
+
+### status_codes: unprocessable entity
+POST http://127.0.0.1:3015/items
+Content-Type: application/json
+
+{
+  "name": "Monitor",
+  "quantity": -1
+}
+
+### status_codes: no content
+DELETE http://127.0.0.1:3015/items/1
+
+### status_codes: internal server error
+GET http://127.0.0.1:3015/report
+
+### response_models: success envelope
+GET http://127.0.0.1:3016/ping
+
+### response_models: list
+GET http://127.0.0.1:3016/courses
+
+### response_models: error envelope
+GET http://127.0.0.1:3016/courses/0
+
+### hello_api: greeting
+GET http://127.0.0.1:3030/hello
+
+### hello_api: greeting with a name
+GET http://127.0.0.1:3030/hello/Rahul
+
+### get_request: list employees
+GET http://127.0.0.1:3031/employees
+
+### post_request: create employee
+POST http://127.0.0.1:3032/employees
+Content-Type: application/json
+
+{
+  "name": "Rahul",
+  "department": "IT"
+}
+
+### put_request: replace employee
+PUT http://127.0.0.1:3033/employees/1
+Content-Type: application/json
+
+{
+  "name": "Rahul Sharma",
+  "department": "Finance"
+}
+
+### patch_request: partially update employee
+PATCH http://127.0.0.1:3034/employees/1
+Content-Type: application/json
+
+{
+  "department": "Finance"
+}
+
+### delete_request: delete employee
+DELETE http://127.0.0.1:3035/employees/1
+
+### delete_request: remaining employees
+GET http://127.0.0.1:3035/employees
+
+### path_parameters: product by ID
+GET http://127.0.0.1:3012/products/1
+
+### path_parameters: employee by ID
+GET http://127.0.0.1:3012/employees/1
+
+### query_parameters: employees by department
+GET http://127.0.0.1:3013/employees?department=IT
+
+### query_parameters: tasks by status
+GET http://127.0.0.1:3013/tasks?status=pending
+
+### request_headers: read request headers
+GET http://127.0.0.1:3036/headers
+X-Client-Name: practice-client
+Accept-Language: en
+
+### json_response: single object
+GET http://127.0.0.1:3037/employee
+
+### json_response: list of objects
+GET http://127.0.0.1:3037/employees
+
+### json_response: dynamic summary
+GET http://127.0.0.1:3037/summary
+
+### request_validation: valid employee
+POST http://127.0.0.1:3038/employees
+Content-Type: application/json
+
+{
+  "name": "Rahul",
+  "email": "rahul@example.com",
+  "salary": 50000
+}
+
+### request_validation: negative salary
+POST http://127.0.0.1:3038/employees
+Content-Type: application/json
+
+{
+  "name": "Rahul",
+  "email": "rahul@example.com",
+  "salary": -500
+}
+
+### request_validation: missing fields
+POST http://127.0.0.1:3038/employees
+Content-Type: application/json
+
+{
+  "name": "Rahul"
+}
+
+### request_validation: invalid identifier
+GET http://127.0.0.1:3038/employees/abc
+
+### request_validation: invalid task status
+POST http://127.0.0.1:3038/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Rust",
+  "status": "later"
+}
+
+### shared_state: add employee
+POST http://127.0.0.1:3039/employees
+Content-Type: application/json
+
+{
+  "name": "Rahul",
+  "department": "IT"
+}
+
+### shared_state: list employees
+GET http://127.0.0.1:3039/employees
+
+### shared_state: add task
+POST http://127.0.0.1:3039/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Rust"
+}
+
+### shared_state: list tasks
+GET http://127.0.0.1:3039/tasks
+
+### async_handlers: concurrent report
+GET http://127.0.0.1:3040/report
+
+### async_handlers: spawned calculation
+GET http://127.0.0.1:3040/square/12
+
+### middleware: logged home route
+GET http://127.0.0.1:3041/
+
+### middleware: API route group
+GET http://127.0.0.1:3041/api/employees
+
+### cors: request from local frontend
+GET http://127.0.0.1:3042/employees
+Origin: http://localhost:5173
+
+### cors: preflight request
+OPTIONS http://127.0.0.1:3042/employees
+Origin: http://localhost:5173
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
+
+### router_nesting: employees
+GET http://127.0.0.1:3043/api/v1/employees
+
+### router_nesting: tasks
+GET http://127.0.0.1:3043/api/v1/tasks
+
+### router_nesting: products
+GET http://127.0.0.1:3043/api/v1/products
+
+### pagination: first page
+GET http://127.0.0.1:3045/employees?page=1&limit=10
+
+### search_filter: filter by department
+GET http://127.0.0.1:3046/employees?department=IT
+
+### search_filter: search by name
+GET http://127.0.0.1:3046/employees?search=Rahul
+
+### search_filter: filter tasks by status
+GET http://127.0.0.1:3046/tasks?status=pending
+
+### health_check: health
+GET http://127.0.0.1:3047/health
+
+# Start with: cargo run --bin employee_api
+@employees = http://127.0.0.1:3048
+
+### Employee API health
+GET {{employees}}/health
+
+### List employees
+GET {{employees}}/employees
+
+### Paginate employees
+GET {{employees}}/employees?page=1&limit=2
+
+### Filter employees by department
+GET {{employees}}/employees?department=IT
+
+### Search employees
+GET {{employees}}/employees?search=Rahul
+
+### Read one employee
+GET {{employees}}/employees/1
+
+### Create an employee
+POST {{employees}}/employees
+Content-Type: application/json
+
+{
+  "name": "Meera",
+  "department": "Finance",
+  "email": "meera@example.com",
+  "salary": 60000
+}
+
+### Replace an employee
+PUT {{employees}}/employees/4
+Content-Type: application/json
+
+{
+  "name": "Meera Iyer",
+  "department": "Finance"
+}
+
+### Partially update an employee
+PATCH {{employees}}/employees/4
+Content-Type: application/json
+
+{
+  "department": "IT"
+}
+
+### Delete an employee
+DELETE {{employees}}/employees/4
+
+### Missing employee
+GET {{employees}}/employees/99
+
+# Start with: cargo run --bin task_api
+@taskapi = http://127.0.0.1:3049
+
+### Task API health
+GET {{taskapi}}/health
+
+### Create a task
+POST {{taskapi}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Axum",
+  "description": "Practice routing",
+  "status": "pending"
+}
+
+### List tasks
+GET {{taskapi}}/tasks
+
+### Filter tasks by status
+GET {{taskapi}}/tasks?status=pending
+
+### Search tasks
+GET {{taskapi}}/tasks?search=rust
+
+### Read one task
+GET {{taskapi}}/tasks/1
+
+### Replace a task
+PUT {{taskapi}}/tasks/2
+Content-Type: application/json
+
+{
+  "title": "Learn Axum",
+  "description": "Practice routing and state",
+  "status": "in_progress"
+}
+
+### Partially update a task
+PATCH {{taskapi}}/tasks/2
+Content-Type: application/json
+
+{
+  "description": "Practice validation"
+}
+
+### Update task status
+PATCH {{taskapi}}/tasks/2/status
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+
+### Invalid task
+POST {{taskapi}}/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "status": "pending"
+}
+
+### Delete a task
+DELETE {{taskapi}}/tasks/2
+
+# Start the notes example with: cargo run --bin multiple_routes
+@notes = http://127.0.0.1:3011
+
+### List notes
+GET {{notes}}/notes
+
+### Create a note
+POST {{notes}}/notes
+Content-Type: application/json
+
+{
+  "title": "Ownership",
+  "content": "Revise borrowing rules"
+}
+
+### Read one note
+GET {{notes}}/notes/1
+
+### Replace a note
+PUT {{notes}}/notes/1
+Content-Type: application/json
+
+{
+  "title": "Rust",
+  "content": "Practice REST APIs"
+}
+
+### Update part of a note
+PATCH {{notes}}/notes/1
+Content-Type: application/json
+
+{
+  "content": "Practice SQLx"
+}
+
+### Delete a note
+DELETE {{notes}}/notes/2
+
+# Start the task API with: cargo run --bin task_management_api
+@tasks = http://127.0.0.1:3020
+
+### Task API health
+GET {{tasks}}/health
+
+### Create a task
+POST {{tasks}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Build REST API",
+  "description": "Create the task endpoints"
+}
+
+### List tasks
+GET {{tasks}}/tasks
+
+### Read one task
+GET {{tasks}}/tasks/1
+
+### Replace a task
+PUT {{tasks}}/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Build REST API",
+  "description": "Add request validation",
+  "status": "in_progress"
+}
+
+### Change task status
+PATCH {{tasks}}/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+
+### Delete a task
+DELETE {{tasks}}/tasks/1
