@@ -1,5 +1,3 @@
-# Start each example with: cargo run --bin <example>
-
 ### basic_server: welcome
 GET http://127.0.0.1:3010/
 
@@ -258,7 +256,6 @@ GET http://127.0.0.1:3046/tasks?status=pending
 ### health_check: health
 GET http://127.0.0.1:3047/health
 
-# Start with: cargo run --bin employee_api
 @employees = http://127.0.0.1:3048
 
 ### Employee API health
@@ -313,7 +310,6 @@ DELETE {{employees}}/employees/4
 ### Missing employee
 GET {{employees}}/employees/99
 
-# Start with: cargo run --bin task_api
 @taskapi = http://127.0.0.1:3049
 
 ### Task API health
@@ -379,7 +375,6 @@ Content-Type: application/json
 ### Delete a task
 DELETE {{taskapi}}/tasks/2
 
-# Start the notes example with: cargo run --bin multiple_routes
 @notes = http://127.0.0.1:3011
 
 ### List notes
@@ -417,7 +412,6 @@ Content-Type: application/json
 ### Delete a note
 DELETE {{notes}}/notes/2
 
-# Start the task API with: cargo run --bin task_management_api
 @tasks = http://127.0.0.1:3020
 
 ### Task API health
